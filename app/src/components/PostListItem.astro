@@ -1,0 +1,31 @@
+---
+import { readingTime } from "../lib/readingTime";
+
+const { post } = Astro.props;
+const minutes = readingTime(post.body);
+const formatted = post.data.pubDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<li>
+  <a class="post-link" href={`/blog/${post.slug}/`}>
+    {post.data.coverImage && (
+      <img class="post-cover" src={post.data.coverImage} alt="" loading="lazy" />
+    )}
+    <div class="post-meta-row">
+      <span>{formatted}</span>
+      <span>&middot;</span>
+      <span>{minutes}</span>
+    </div>
+    <span class="post-title">{post.data.title}</span>
+    <p class="post-desc">{post.data.description}</p>
+    {post.data.tags.length > 0 && (
+      <div class="tags">
+        {post.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+      </div>
+    )}
+  </a>
+</li>

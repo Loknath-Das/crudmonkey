@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/profile";
+---
+
+<BaseLayout title="Projects — crudmonkey.in">
+  <h1>Projects</h1>
+  <p class="tagline">A few things I've built.</p>
+
+  <ul class="projects-list">
+    {projects.map((p) => (
+      <li>
+        <a class="proj-name" href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a>
+        <p class="proj-desc">{p.desc}</p>
+        <div class="tags">
+          {p.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

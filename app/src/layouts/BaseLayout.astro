@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "crudmonkey.in — notes on building software." } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="site-nav">
+        <a href="/" class="brand">crudmonkey</a>
+        <div class="links">
+          <a href="/" class={path === "/" ? "active" : ""}>Home</a>
+          <a href="/blog/" class={path.startsWith("/blog") ? "active" : ""}>Blog</a>
+          <a href="/projects/" class={path === "/projects/" ? "active" : ""}>Projects</a>
+        </div>
+      </nav>
+      <slot />
+      <footer class="site-footer">
+        &copy; {new Date().getFullYear()} crudmonkey.in
+      </footer>
+    </div>
+  </body>
+</html>

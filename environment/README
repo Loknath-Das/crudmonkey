@@ -1,0 +1,31 @@
+# Problem Statement
+
+Azure Project InviGrid
+
+Customer has a public SQL Server. Make it private. Document the business implications of this rearchitecture. Once that is done demonstrate how authorized users and applications can access the private database once it has been secured.
+
+Create a demo video of the changes.
+Also prepare a Terraform file.
+
+---
+
+# Approach
+
+1. Create a basic VNet with a private subnet
+2. Create an Azure SQL Server with public network access disabled
+3. Add a Private Endpoint so the SQL Server gets a private IP inside the VNet
+4. Set up a Private DNS Zone so the SQL Server hostname resolves to the private IP inside the VNet
+5. Deploy a small Container App inside the VNet with a Python app that connects to the SQL Server and proves connectivity
+6. Add Azure Bastion so authorized users can access the private network through a browser without needing a VPN
+
+---
+
+# Business Implications
+
+Before this change, the SQL Server had a public IP reachable from anywhere on the internet. The only protection was a password. A leaked credential or a misconfigured firewall rule would expose the database directly.
+
+After this change, the SQL Server has no public IP at all. Even with valid credentials, someone outside the VNet cannot reach it the connection is refused at the network level before authentication even happens.
+
+The tradeoff is that developers and apps now need to be inside the VNet to connect. Developers use Azure Bastion through the browser. Apps need to be VNet-integrated. CI/CD pipelines that run migrations need a self-hosted agent inside the VNet.
+
+This satisfies the network isolation requirements and aligns with Zero Trust principles.

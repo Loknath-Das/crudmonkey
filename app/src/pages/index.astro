@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostListItem from "../components/PostListItem.astro";
+import SocialIcon from "../components/SocialIcon.astro";
+import { getCollection } from "astro:content";
+import { profile, skills, projects } from "../data/profile";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
+---
+
+<BaseLayout title="crudmonkey.in">
+  <section class="hero">
+    <div class="avatar" aria-hidden="true">{profile.name.charAt(0)}</div>
+    <h1>{profile.name}</h1>
+    <p class="hero-title">{profile.title} &middot; {profile.location}</p>
+    <p class="tagline">{profile.tagline}</p>
+    <div class="social-row">
+      <SocialIcon icon="email" href={`mailto:${profile.email}`} label="Email" />
+      {profile.social.map((s) => <SocialIcon icon={s.icon as any} href={s.href} label={s.label} />)}
+    </div>
+  </section>
+
+  <section>
+    <h2>Tech stack</h2>
+    <div class="skills-grid">
+      {skills.map((group) => (
+        <div class="skills-group">
+          <h3>{group.category}</h3>
+          <div class="tags">
+            {group.items.map((item) => <span class="tag">{item}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Things I've built</h2>
+    <ul class="projects-list">
+      {projects.map((p) => (
+        <li>
+          <a class="proj-name" href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a>
+          <p class="proj-desc">{p.desc}</p>
+          <div class="tags">
+            {p.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/projects/">All projects &rarr;</a></p>
+  </section>
+
+  {posts.length > 0 && (
+    <section>
+      <h2>Recent posts</h2>
+      <ul class="post-list">
+        {posts.map((post) => <PostListItem post={post} />)}
+      </ul>
+      <p><a href="/blog/">All posts &rarr;</a></p>
+    </section>
+  )}
+
+  <section class="cta">
+    <h2 class="cta-heading">Let's talk</h2>
+    <p>
+      Have an infra problem, a project idea, or just want to compare notes on
+      backend/distributed systems? Reach out — my inbox is open.
+    </p>
+    <a class="cta-button" href={`mailto:${profile.email}`}>Say hello</a>
+  </section>
+</BaseLayout>
